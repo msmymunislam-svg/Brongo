@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with balance and status information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "accountId": { "type": "string", "description": "Display ID (e.g., 1263218)" },
+        "email": { "type": "string" },
+        "balance": { "type": "number" },
+        "bankCardAdded": { "type": "boolean" },
+        "whatsappNumber": { "type": "string" },
+        "telegramUsername": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "accountId", "balance"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Information about available tasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["whatsapp", "youtube", "facebook", "instagram", "x", "telegram"] },
+        "amount": { "type": "number" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "coming_soon"] }
+      },
+      "required": ["id", "type", "amount", "title", "status"]
+    },
+    "WhatsAppLink": {
+      "title": "WhatsApp Link",
+      "description": "Session information for a linked WhatsApp account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "pairingCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "linked"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "whatsappNumber", "pairingCode", "status"]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Withdrawal request details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "account": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "account", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profile data."
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Stores site-wide task availability."
+    },
+    "whatsappLinks/{linkId}": {
+      "schema": "WhatsAppLink",
+      "description": "Stores WhatsApp linking requests for admin review."
+    },
+    "withdrawals/{withdrawalId}": {
+      "schema": "Withdrawal",
+      "description": "Stores withdrawal requests."
+    }
+  }
+}

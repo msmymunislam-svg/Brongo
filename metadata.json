@@ -1,0 +1,11 @@
+{
+  "name": "Banglio",
+  "description": "An earning and task management platform with WhatsApp account linking and a powerful admin control panel.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
